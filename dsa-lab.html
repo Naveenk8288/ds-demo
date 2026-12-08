@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#020506">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="DS Demo">
   <meta name="application-name" content="DS Demo">
   <meta name="mobile-web-app-capable" content="yes">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png?v=10">
-  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png?v=10">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png?v=10">
-  <link rel="manifest" href="manifest.json?v=10">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png?v=15">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png?v=15">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png?v=15">
+  <link rel="manifest" href="manifest.json?v=15">
   <title>DS Demo — Interactive DSA Lab</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -914,21 +914,45 @@
         left: 10%;
       }
     }
+    header { flex-wrap: wrap; row-gap: 0.65rem; }
+    header .brand { order: 1; }
+    header .global-controls { order: 2; margin-left: auto; }
+    header nav.tabs {
+      order: 3;
+      flex-basis: 100%;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      padding-top: 0.45rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    header nav.tabs .tab-btn {
+      padding: 0.38rem 0.78rem;
+      font-size: 0.84rem;
+      text-decoration: none;
+    }
   </style>
+  <link rel="stylesheet" href="css/profile-space.css?v=15">
+  <link rel="stylesheet" href="css/liquid-motion.css?v=15">
 </head>
 <body>
   <header>
     <div class="brand">
-      <img src="assets/icons/app-icon.png?v=10" alt="DS Demo App Icon" style="width:36px;height:45px;object-fit:contain;border-radius:8px;filter:drop-shadow(0 0 8px rgba(79,108,255,0.6));">
+      <img src="assets/icons/app-icon.png?v=15" alt="DS Demo App Icon" style="width:36px;height:45px;object-fit:contain;border-radius:8px;filter:drop-shadow(0 0 8px rgba(79,108,255,0.6));">
       <span>DS Demo</span>
     </div>
 
     <nav class="tabs" role="tablist" aria-label="Data Structure Demos">
-      <a class="tab-btn" href="index.html" style="text-decoration:none;">🏠 Home Overview</a>
-      <button class="tab-btn active" role="tab" aria-selected="true" id="tab-stack" onclick="switchTab('stack')">1. Stack (LIFO)</button>
-      <button class="tab-btn" role="tab" aria-selected="false" id="tab-queue" onclick="switchTab('queue')">2. Queue (FIFO)</button>
-      <button class="tab-btn" role="tab" aria-selected="false" id="tab-sll" onclick="switchTab('sll')">3. Singly Linked List</button>
-      <button class="tab-btn" role="tab" aria-selected="false" id="tab-hanoi" onclick="switchTab('hanoi')">4. Tower of Hanoi</button>
+      <a class="tab-btn" href="index.html" style="text-decoration:none;">Home</a>
+      <button class="tab-btn active" role="tab" aria-selected="true" id="tab-stack" onclick="switchTab('stack')">Stack</button>
+      <button class="tab-btn" role="tab" aria-selected="false" id="tab-queue" onclick="switchTab('queue')">Queue</button>
+      <button class="tab-btn" role="tab" aria-selected="false" id="tab-sll" onclick="switchTab('sll')">Linked List</button>
+      <button class="tab-btn" role="tab" aria-selected="false" id="tab-hanoi" onclick="switchTab('hanoi')">Tower of Hanoi</button>
+      <a class="tab-btn" href="circular-list.html">Circular Linked List</a>
+      <a class="tab-btn" href="sparse-matrix.html">Sparse Matrix</a>
+      <a class="tab-btn" href="binary-tree.html">Binary Tree</a>
+      <a class="tab-btn" href="bst.html">Binary Search Tree</a>
+      <a class="tab-btn" href="avl.html">AVL</a>
+      <a class="tab-btn" href="traversals.html">Traversal</a>
     </nav>
 
     <div class="global-controls">
@@ -1656,52 +1680,8 @@
       window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
     }
   </script>
-  <!-- ========================================================================
-       CREATOR PROFILE MODAL ("Build by Naveen K")
-       ======================================================================== -->
-  <div id="creator-profile-modal" class="profile-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="profile-title" hidden>
-    <div class="profile-modal-card">
-      <button type="button" id="close-profile-modal" class="profile-modal-close" aria-label="Close Profile">✕</button>
-
-      <div class="profile-avatar-wrapper">
-        <img src="assets/profile/naveen-profile.png" alt="Naveena Kanakannanavar Profile Photo" class="profile-avatar-img">
-      </div>
-
-      <div class="profile-tag-pill" id="profile-title">Data Structure mini project</div>
-
-      <div class="profile-details-list">
-        <div class="profile-detail-item">
-          <span class="profile-label">Name</span>
-          <span class="profile-val highlight-name">Naveena Kanakannanavar</span>
-        </div>
-
-        <div class="profile-detail-item">
-          <span class="profile-label">USN</span>
-          <span class="profile-val" style="font-family: monospace; letter-spacing: 0.05em; color: var(--accent-primary, #22d3ee);">1GA25AI030</span>
-        </div>
-
-        <div class="profile-detail-item">
-          <span class="profile-label">Branch</span>
-          <span class="profile-val">Artificial Intelligence and Machine Learning</span>
-        </div>
-
-        <div class="profile-detail-item">
-          <span class="profile-label">Under the guidance of</span>
-          <span class="profile-val guidance-val">Prof. Christlin Shanuja</span>
-        </div>
-      </div>
-    </div>
-  </div>
-  <script>
-    document.addEventListener("DOMContentLoaded", function() {
-      const pBtns = document.querySelectorAll(".open-profile-modal");
-      const pModal = document.getElementById("creator-profile-modal");
-      const pClose = document.getElementById("close-profile-modal");
-      pBtns.forEach(btn => btn.addEventListener("click", () => { if (pModal) pModal.hidden = false; }));
-      if (pClose && pModal) pClose.addEventListener("click", () => { pModal.hidden = true; });
-      if (pModal) pModal.addEventListener("click", (e) => { if (e.target === pModal) pModal.hidden = true; });
-    });
-  </script>
+  <script src="js/liquid-motion.js?v=15"></script>
+  <script src="js/profile-space.js?v=15"></script>
 </body>
 </html>
 

@@ -125,7 +125,7 @@ document.addEventListener('DOMContentLoaded', () => {
   revealEls.forEach(el => observer.observe(el));
 
   /* ------------------------------------------------------------------------
-     6. Interactive Classroom Quick Quiz
+     6. Interactive Classroom Quick Quiz (All 10 Concepts)
      ------------------------------------------------------------------------ */
   const quizQuestions = [
     {
@@ -182,6 +182,61 @@ document.addEventListener('DOMContentLoaded', () => {
       ],
       answer: 2,
       explanation: "Correct! Recursion uses the system Call Stack to push activation records and pop them when base cases return."
+    },
+    {
+      q: "6. In a Circular Linked List, what does tail->next point to, and how do we stop full traversal safely?",
+      options: [
+        "tail->next is NULL; stop when curr == NULL",
+        "tail->next points back to HEAD; stop when curr returns to HEAD",
+        "tail->next points to the middle node; stop after 2 steps",
+        "tail->next points to itself even when multiple nodes exist"
+      ],
+      answer: 1,
+      explanation: "Correct! Circular Linked Lists have zero NULL pointers — tail->next wraps back to HEAD, so traversal loops using do-while until curr == HEAD."
+    },
+    {
+      q: "7. Why is a Sparse Matrix stored using Triplet (row, col, val) or CSR representation instead of a full 2D array?",
+      options: [
+        "To sort matrix entries in descending order automatically",
+        "To store only non-zero entries and eliminate wasted RAM on zero cells",
+        "To turn matrix addition into O(1) constant time",
+        "To eliminate row and column indices completely"
+      ],
+      answer: 1,
+      explanation: "Correct! Sparse matrices are mostly zeros, so storing only non-zero (row, col, val) triplets saves massive memory."
+    },
+    {
+      q: "8. In a Binary Search Tree (BST), what replaces a deleted node that has TWO children?",
+      options: [
+        "The root node of the entire tree",
+        "Any random leaf node",
+        "Its Inorder Successor (minimum in right subtree) or Inorder Predecessor",
+        "A NULL placeholder"
+      ],
+      answer: 2,
+      explanation: "Correct! Copying the Inorder Successor (smallest key in the right subtree) and deleting that duplicate preserves the BST ordering property."
+    },
+    {
+      q: "9. Which AVL Tree rotation fixes a Left-Right (LR) imbalance where BF(z) = +2 and BF(z->left) = -1?",
+      options: [
+        "Single Right Rotation only",
+        "Left Rotation on z->left followed by Right Rotation on z",
+        "Single Left Rotation only",
+        "Right Rotation on z->right followed by Left Rotation on z"
+      ],
+      answer: 1,
+      explanation: "Correct! The LR zig-zag case requires a double rotation: Left-rotate the left child first, then Right-rotate the unbalanced ancestor z."
+    },
+    {
+      q: "10. Which Binary Tree traversal visits nodes in sorted ascending order for a BST, and uses a BFS Queue vs. DFS Recursion?",
+      options: [
+        "Preorder produces sorted BST order; Inorder uses a BFS Queue",
+        "Postorder produces sorted BST order; Preorder uses a BFS Queue",
+        "Inorder (Left → Node → Right) sorts a BST; Level-Order uses a BFS Queue",
+        "Level-Order produces sorted BST order; Postorder uses a BFS Queue"
+      ],
+      answer: 2,
+      explanation: "Correct! Inorder (LNR) yields sorted ascending keys in any BST, while Level-Order visits level by level using a FIFO Queue."
     }
   ];
 
@@ -253,7 +308,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ------------------------------------------------------------------------
-     7. PWA Service Worker & Cross-Platform App Install (Android / iOS / macOS)
+     7. PWA Service Worker
      ------------------------------------------------------------------------ */
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
@@ -261,115 +316,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  let deferredInstallPrompt = null;
-  const installBtn = document.getElementById('install-app-btn');
-  const openModalBtns = document.querySelectorAll('.open-install-modal');
-  const installModal = document.getElementById('install-app-modal');
-  const closeInstallModalBtn = document.getElementById('close-install-modal');
-  const nativeBanner = document.getElementById('native-install-banner');
-  const triggerNativeBtn = document.getElementById('trigger-native-install');
-  const platBtns = document.querySelectorAll('.install-plat-btn');
-  const platPanes = {
-    android: document.getElementById('plat-android'),
-    ios: document.getElementById('plat-ios'),
-    macos: document.getElementById('plat-macos')
-  };
-
-  function selectPlatformTab(plat) {
-    platBtns.forEach(btn => {
-      btn.classList.toggle('active', btn.getAttribute('data-plat') === plat);
-    });
-    Object.keys(platPanes).forEach(key => {
-      if (platPanes[key]) {
-        platPanes[key].classList.toggle('active', key === plat);
-      }
-    });
-  }
-
-  // Auto-detect OS to highlight the right tab by default
-  const ua = navigator.userAgent || '';
-  if (/iPhone|iPad|iPod/i.test(ua)) {
-    selectPlatformTab('ios');
-  } else if (/Macintosh|Mac OS X/i.test(ua)) {
-    selectPlatformTab('macos');
-  } else {
-    selectPlatformTab('android');
-  }
-
-  platBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      selectPlatformTab(btn.getAttribute('data-plat'));
-    });
-  });
-
-  window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault();
-    deferredInstallPrompt = e;
-    if (nativeBanner) nativeBanner.hidden = false;
-  });
-
-  window.addEventListener('appinstalled', () => {
-    deferredInstallPrompt = null;
-    if (nativeBanner) nativeBanner.hidden = true;
-    if (installModal) installModal.hidden = true;
-  });
-
-  async function handleInstallClick() {
-    if (deferredInstallPrompt) {
-      deferredInstallPrompt.prompt();
-      const { outcome } = await deferredInstallPrompt.userChoice;
-      if (outcome === 'accepted') {
-        deferredInstallPrompt = null;
-        if (nativeBanner) nativeBanner.hidden = true;
-        return;
-      }
-    }
-    if (installModal) {
-      installModal.hidden = false;
-    }
-  }
-
-  if (installBtn) {
-    installBtn.addEventListener('click', handleInstallClick);
-  }
-  openModalBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      if (installModal) installModal.hidden = false;
-    });
-  });
-  if (triggerNativeBtn) {
-    triggerNativeBtn.addEventListener('click', handleInstallClick);
-  }
-  if (closeInstallModalBtn && installModal) {
-    closeInstallModalBtn.addEventListener('click', () => {
-      installModal.hidden = true;
-    });
-    installModal.addEventListener('click', (e) => {
-      if (e.target === installModal) installModal.hidden = true;
-    });
-  }
-
   /* ------------------------------------------------------------------------
-     8. Creator Profile Modal ("Build by Naveen K")
+     8. Space Profile Modal handled globally by js/profile-space.js
      ------------------------------------------------------------------------ */
-  const openProfileBtns = document.querySelectorAll('.open-profile-modal');
-  const profileModal = document.getElementById('creator-profile-modal');
-  const closeProfileBtn = document.getElementById('close-profile-modal');
-
-  openProfileBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      if (profileModal) profileModal.hidden = false;
-    });
-  });
-
-  if (closeProfileBtn && profileModal) {
-    closeProfileBtn.addEventListener('click', () => {
-      profileModal.hidden = true;
-    });
-    profileModal.addEventListener('click', (e) => {
-      if (e.target === profileModal) profileModal.hidden = true;
-    });
-  }
 
   /* ------------------------------------------------------------------------
      9. Liquid Metal Button Click Ripple Effect

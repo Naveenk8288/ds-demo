@@ -138,18 +138,25 @@ ul {
   top: 0;
   z-index: 1000;
   background: var(--bg-nav);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--border-color);
-  padding: 0.8rem 0;
+  padding: 0.65rem 0;
   transition: all 0.25s ease;
 }
 
 .nav-inner {
   display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.nav-top-row {
+  display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+  width: 100%;
 }
 
 .brand-logo {
@@ -181,16 +188,23 @@ ul {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.35rem;
   flex-wrap: wrap;
+  padding-top: 0.45rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme="light"] .nav-links {
+  border-top-color: rgba(15, 23, 42, 0.08);
 }
 
 .nav-link {
-  padding: 0.45rem 0.9rem;
+  padding: 0.36rem 0.72rem;
   border-radius: 999px;
-  font-size: 0.95rem;
+  font-size: 0.86rem;
   font-weight: 600;
   color: var(--text-secondary);
+  white-space: nowrap;
   transition: all 0.2s ease;
 }
 
@@ -523,11 +537,51 @@ ul {
   50% { transform: translateX(18px); }
 }
 
-/* 4 Clickable Topic Cards in Hero */
+/* 4 Clickable Topic Cards in Hero + 3D Modules Section Row */
 .topic-cards-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 1.25rem;
+}
+
+.topic-cards-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.modules-group-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 2.25rem 0 1rem;
+  font-size: 0.9rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.modules-group-label span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-secondary);
+}
+
+.module-num-badge {
+  display: inline-block;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--text-main);
+  width: fit-content;
 }
 
 .topic-jump-card {
@@ -1217,7 +1271,7 @@ pre.code-block {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr;
+  grid-template-columns: 1.35fr 0.9fr 1fr 1fr;
   gap: 2rem;
   margin-bottom: 2rem;
 }
@@ -1261,7 +1315,7 @@ pre.code-block {
 }
 
 /* ==========================================================================
-   App Icon & Install App Modal (Android / iOS / macOS)
+   App Icon & Creator Profile Modal
    ========================================================================== */
 .brand-app-icon {
   width: 38px;
@@ -1483,157 +1537,6 @@ pre.code-block {
   }
 }
 
-.install-app-btn {
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.14), rgba(249, 115, 22, 0.24), rgba(79, 108, 255, 0.22));
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  padding: 0.45rem 0.95rem;
-  border-radius: 999px;
-  font-size: 0.9rem;
-  font-weight: 800;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  backdrop-filter: blur(14px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
-  transition: all 0.2s ease;
-}
-
-.install-app-btn:hover {
-  transform: translateY(-1px);
-  border-color: rgba(255, 255, 255, 0.55);
-  box-shadow: 0 10px 24px rgba(249, 115, 22, 0.25);
-}
-
-.install-modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 2000;
-  background: rgba(0, 0, 0, 0.82);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1.25rem;
-}
-
-.install-modal-backdrop[hidden] {
-  display: none !important;
-}
-
-.install-modal-card {
-  position: relative;
-  width: 100%;
-  max-width: 540px;
-  background:
-    radial-gradient(circle at 50% 0%, rgba(79, 108, 255, 0.22) 0%, transparent 50%),
-    radial-gradient(circle at 50% 100%, rgba(249, 115, 22, 0.2) 0%, transparent 50%),
-    linear-gradient(165deg, rgba(22, 22, 28, 0.86), rgba(8, 8, 11, 0.95));
-  border: 1px solid rgba(255, 255, 255, 0.26);
-  border-radius: 26px;
-  padding: 1.75rem;
-  backdrop-filter: blur(28px);
-  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-}
-
-.install-modal-close {
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  border: 1px solid var(--border-color);
-  background: var(--bg-card);
-  color: var(--text-main);
-  font-size: 1rem;
-  font-weight: 800;
-  cursor: pointer;
-}
-
-.install-modal-header {
-  display: flex;
-  align-items: center;
-  gap: 1.1rem;
-  margin-bottom: 1.25rem;
-}
-
-.install-modal-icon {
-  width: 68px;
-  height: 86px;
-  object-fit: contain;
-  border-radius: 14px;
-  filter: drop-shadow(0 0 16px rgba(45, 140, 255, 0.6));
-  flex-shrink: 0;
-}
-
-.install-modal-header h3 {
-  font-size: 1.35rem;
-  font-weight: 800;
-  margin-bottom: 0.2rem;
-}
-
-.install-modal-sub {
-  font-size: 0.9rem;
-  color: var(--text-secondary);
-}
-
-.native-install-banner {
-  margin-bottom: 1.15rem;
-}
-
-.install-platform-tabs {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.45rem;
-  margin-bottom: 1.1rem;
-}
-
-.install-plat-btn {
-  padding: 0.55rem 0.5rem;
-  border-radius: 10px;
-  border: 1px solid var(--border-color);
-  background: var(--bg-card);
-  color: var(--text-secondary);
-  font-size: 0.85rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.install-plat-btn.active {
-  background: rgba(34, 211, 238, 0.16);
-  border-color: var(--cyan);
-  color: var(--text-main);
-}
-
-.install-plat-pane {
-  display: none;
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: 14px;
-  padding: 1.1rem 1.25rem 1.1rem 2.2rem;
-}
-
-.install-plat-pane.active {
-  display: block;
-}
-
-.install-steps-list {
-  list-style: decimal;
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-  font-size: 0.95rem;
-  color: var(--text-secondary);
-}
-
-.install-steps-list strong {
-  color: var(--text-main);
-}
-
 /* ==========================================================================
    Responsive Design
    ========================================================================== */
@@ -1642,7 +1545,9 @@ pre.code-block {
   .overview-grid {
     grid-template-columns: 1fr;
   }
-  .topic-cards-grid {
+  .topic-cards-grid,
+  .topic-cards-grid-3,
+  .footer-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
@@ -1675,7 +1580,8 @@ pre.code-block {
 }
 
 @media (max-width: 560px) {
-  .topic-cards-grid {
+  .topic-cards-grid,
+  .topic-cards-grid-3 {
     grid-template-columns: 1fr;
   }
   .hero-glass-stage {
